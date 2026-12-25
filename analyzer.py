@@ -5,14 +5,16 @@ from fighter import Fighter
 def load_fighters() -> dict[str, Fighter]:
     fighters: dict[str, Fighter] = {}
 
-    with open("data/ufc_fighter_details.csv", encoding="utf-8", newline="") as file:
+    with open("data/ufc_fight_results.csv", encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file)
         
         for row in reader:
-            fighter_name = f'{row["FIRST"]} {row["LAST"]}'
-            fighter_nickname = row["NICKNAME"] or None
-            if fighter_name not in fighters:
-                fighters[fighter_name] = Fighter(fighter_name, fighter_nickname)
+            fighter1_name, fighter2_name = row["BOUT"].split(" vs. ")
+
+            if fighter1_name not in fighters:
+                fighters[fighter1_name] = Fighter(fighter1_name)
+            if fighter2_name not in fighters:
+                fighters[fighter2_name] = Fighter(fighter2_name)
             
     return fighters
 

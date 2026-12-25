@@ -3,16 +3,14 @@ import config
 
 class Fighter:
     name: str
-    nickname: str | None
     wins: int
     losses: int
     draws: int
     no_contests: int
     elo: float
 
-    def __init__(self, name: str, nickname: str | None) -> None:
+    def __init__(self, name: str) -> None:
         self.name = name
-        self.nickname = nickname
         self.wins = 0
         self.losses = 0
         self.draws = 0
