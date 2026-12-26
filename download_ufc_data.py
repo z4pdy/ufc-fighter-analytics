@@ -12,4 +12,4 @@ def download(filename: str) -> None:
 
 if __name__ == "__main__":
     download("ufc_fight_results.csv")
-    download("ufc_fighter_details.csv")
+    download("ufc_event_details.csv")
