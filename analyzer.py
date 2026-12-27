@@ -26,9 +26,11 @@ def is_fight_official(event_name: str) -> bool:
     # exclude Road To UFC fights because these are not official UFC fights yet, fighters are still fighting for a contract
     return "road to ufc" not in event_name.lower()
 
-def load_fights() -> list[Fight]:
+def load_ufc_data() -> tuple[list[Fight], list[Fighter]]:
     event_dates = load_event_dates()
     fights: list[Fight] = []
+    # keeping Fighter objects keyed by name will help check if a fighter already exists
+    fighters: dict[str, Fighter] = {}
 
     with open("data/ufc_fight_results.csv", encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file)
@@ -37,12 +39,20 @@ def load_fights() -> list[Fight]:
             if not is_fight_official(event_name):
                 continue
 
-            fighter1, fighter2 = row["BOUT"].strip().split(" vs. ")
+            fighter1_name, fighter2_name = row["BOUT"].strip().split(" vs. ")
+
+            # loading fighters with initial rating
+            if fighter1_name not in fighters:
+                fighters[fighter1_name] = Fighter(fighter1_name)
+            if fighter2_name not in fighters:
+                fighters[fighter2_name] = Fighter(fighter2_name)
+
+            # loading fights
             fighter1_outcome, fighter2_outcome = row["OUTCOME"].strip().split("/")
             bout_type = row["WEIGHTCLASS"].strip()
             event_date = event_dates[event_name]
 
-            fights.append(Fight(event_date, fighter1, fighter2, fighter1_outcome, fighter2_outcome, bout_type))
+            fights.append(Fight(event_date, fighters[fighter1_name], fighters[fighter2_name], fighter1_outcome, fighter2_outcome, bout_type))
 
     # reverse CSV order to keep real order of fights in one day
     # in UFC's early days fighters were fighting multiple times in one day
@@ -51,10 +61,17 @@ def load_fights() -> list[Fight]:
 
     # sort fights by date
     fights.sort(key=lambda fight: fight.event_date)
-    return fights
+
+    # now keeping Fighter objects keyed by name is unnecessary - a list of objects is enough for analysis
+    fighters_list = list(fighters.values()) 
+    return fights, fighters_list
+
+def analyze_fights(fights: list[Fight], fighters: list[Fighter]) -> None:
+    for fight in fights[:10]:
+        print(fight)
+    for fighter in fighters:
+        print(fighter.name)
 
 if __name__ == "__main__":
-    fights = load_fights()
-    for fight in fights[:500]:
-        print(fight)
-    print(len(fights))
+    fights, fighters = load_ufc_data()
+    analyze_fights(fights, fighters)
