@@ -3,7 +3,7 @@ from datetime import datetime, date
 
 from fighter import Fighter
 from fight import Fight
-from rating_system import calculate_new_rating, convert_outcome_to_score
+from rating_system import calculate_new_rating, convert_fight_outcome_to_score
 
 def load_event_dates() -> dict[str, date]:
     event_dates: dict[str, date] = {}
@@ -16,10 +16,12 @@ def load_event_dates() -> dict[str, date]:
                 event_dates[event_name] = event_date
     return event_dates
 
-def update_fighters_ratings(fight: Fight) -> None:
-    fighter1_score = convert_outcome_to_score(fight.fighter1_outcome)
-    fighter2_score = convert_outcome_to_score(fight.fighter2_outcome)
+def process_fight(fight: Fight) -> None:
+    fighter1_score = convert_fight_outcome_to_score(fight.fighter1_outcome)
+    fighter2_score = convert_fight_outcome_to_score(fight.fighter2_outcome)
 
+    fight.fighter1.update_record(fight.fighter1_outcome)
+    fight.fighter2.update_record(fight.fighter2_outcome)
     if fighter1_score is None or fighter2_score is None:
         return
 
@@ -92,14 +94,18 @@ def is_fight_official(event_name: str) -> bool:
 
 def analyze_fights(fights: list[Fight], fighters: list[Fighter]) -> None:
     for fight in fights:
-        update_fighters_ratings(fight)
+        process_fight(fight)
 
     fighters_sorted = sorted(fighters, key=lambda fighter: fighter.rating, reverse=True)
     fighters_sorted_peak = sorted(fighters, key=lambda fighter: fighter.peak_rating, reverse=True)
 
-    print(f"{'i':<5}{'rating':<30}{'peak rating':<30}")
+    print(f"{'i':<5}{'rating':<50}{'peak rating':<50}")
     for i in range(10):
-        print(f"{i + 1:<5}{fighters_sorted[i].name + ' ' + str(round(fighters_sorted[i].rating)):<30}{fighters_sorted_peak[i].name + ' ' + str(round(fighters_sorted_peak[i].peak_rating)):<30}")
+        print(
+            f"{i + 1:<5}"
+            f"{fighters_sorted[i].name + ' | ' + str(round(fighters_sorted[i].rating)) + ' | ' + fighters_sorted[i].get_record():<50}"
+            f"{fighters_sorted_peak[i].name + ' | ' + str(round(fighters_sorted_peak[i].peak_rating)) + ' | ' + fighters_sorted_peak[i].get_record():<50}"
+        )
 
 if __name__ == "__main__":
     fights, fighters = load_ufc_data()

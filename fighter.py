@@ -26,3 +26,22 @@ class Fighter:
     def update_rating(self, new_rating: float) -> None:
         self._rating = new_rating
         self.peak_rating = max(self._rating, self.peak_rating)
+
+    def update_record(self, fight_outcome: str) -> None:
+        match fight_outcome:
+            case "W":
+                self.wins += 1
+            case "L":
+                self.losses +=1
+            case "D":
+                self.draws +=1
+            case "NC":
+                self.no_contests +=1
+            case _:
+                raise ValueError(f"Unknown fight outcome: {fight_outcome}")
+
+    def get_record(self) -> str:
+        record = f"{self.wins}-{self.losses}-{self.draws}"
+        if (self.no_contests > 0):
+            record = f"{record} ({self.no_contests} NC)"
+        return record

@@ -14,8 +14,8 @@ def calculate_new_rating(
 
     return fighter1_new_rating, fighter2_new_rating
 
-def convert_outcome_to_score(outcome: str) -> float | None:
-    match outcome:
+def convert_fight_outcome_to_score(fight_outcome: str) -> float | None:
+    match fight_outcome:
         case "W":
             return 1
         case "L":
@@ -25,4 +25,4 @@ def convert_outcome_to_score(outcome: str) -> float | None:
         case "NC":
             return None
         case _:
-            raise ValueError(f"Unknown outcome: {outcome}")
+            raise ValueError(f"Unknown outcome: {fight_outcome}")
