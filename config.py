@@ -1,1 +1,3 @@
-INITIAL_RATING : float = 400.0
+INITIAL_RATING: float = 400.0
+# in the standard Elo algorithm, the K-factor determines how much a fighter's rating changes
+K: int = 128
