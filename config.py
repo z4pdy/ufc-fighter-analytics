@@ -1,1 +1,1 @@
-INITIAL_ELO : float = 400.0
+INITIAL_RATING : float = 400.0

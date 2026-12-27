@@ -7,7 +7,7 @@ class Fighter:
     losses: int
     draws: int
     no_contests: int
-    elo: float
+    rating: float
 
     def __init__(self, name: str) -> None:
         self.name = name
@@ -15,4 +15,4 @@ class Fighter:
         self.losses = 0
         self.draws = 0
         self.no_contests = 0
-        self.elo = config.INITIAL_ELO
+        self.rating = config.INITIAL_RATING
