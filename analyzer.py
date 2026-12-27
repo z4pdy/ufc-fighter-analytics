@@ -29,8 +29,8 @@ def update_fighters_ratings(fight: Fight) -> None:
         fighter1_score,
         fighter2_score
     )
-    fight.fighter1.rating = fighter1_new_rating
-    fight.fighter2.rating = fighter2_new_rating
+    fight.fighter1.update_rating(fighter1_new_rating)
+    fight.fighter2.update_rating(fighter2_new_rating)
 
 def load_ufc_data() -> tuple[list[Fight], list[Fighter]]:
     event_dates = load_event_dates()
@@ -95,11 +95,11 @@ def analyze_fights(fights: list[Fight], fighters: list[Fighter]) -> None:
         update_fighters_ratings(fight)
 
     fighters_sorted = sorted(fighters, key=lambda fighter: fighter.rating, reverse=True)
-    for i, fighter in enumerate(fighters_sorted[:10]):
-        print(f"{fighter.name} {fighter.rating}")
+    fighters_sorted_peak = sorted(fighters, key=lambda fighter: fighter.peak_rating, reverse=True)
 
-    print(f"max: {fighters_sorted[0].name} {fighters_sorted[0].rating}")
-    print(f"min: {fighters_sorted[-1].name} {fighters_sorted[-1].rating}")
+    print(f"{'i':<5}{'rating':<30}{'peak rating':<30}")
+    for i in range(10):
+        print(f"{i + 1:<5}{fighters_sorted[i].name + ' ' + str(round(fighters_sorted[i].rating)):<30}{fighters_sorted_peak[i].name + ' ' + str(round(fighters_sorted_peak[i].peak_rating)):<30}")
 
 if __name__ == "__main__":
     fights, fighters = load_ufc_data()

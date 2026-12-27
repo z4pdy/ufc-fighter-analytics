@@ -7,7 +7,8 @@ class Fighter:
     losses: int
     draws: int
     no_contests: int
-    rating: float
+    _rating: float
+    peak_rating: float
 
     def __init__(self, name: str) -> None:
         self.name = name
@@ -15,4 +16,13 @@ class Fighter:
         self.losses = 0
         self.draws = 0
         self.no_contests = 0
-        self.rating = config.INITIAL_RATING
+        self._rating = config.INITIAL_RATING
+        self.peak_rating = self.rating
+
+    @property
+    def rating(self) -> float:
+        return self._rating
+
+    def update_rating(self, new_rating: float) -> None:
+        self._rating = new_rating
+        self.peak_rating = max(self._rating, self.peak_rating)
