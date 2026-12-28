@@ -4,6 +4,7 @@ from datetime import datetime, date
 from fighter import Fighter
 from fight import Fight
 from rating_system import calculate_new_rating, convert_fight_outcome_to_score
+from json_exporter import save_fighters
 
 def load_event_dates() -> dict[str, date]:
     event_dates: dict[str, date] = {}
@@ -106,6 +107,8 @@ def analyze_fights(fights: list[Fight], fighters: list[Fighter]) -> None:
             f"{fighters_sorted[i].name + ' | ' + str(round(fighters_sorted[i].rating)) + ' | ' + fighters_sorted[i].get_record():<50}"
             f"{fighters_sorted_peak[i].name + ' | ' + str(round(fighters_sorted_peak[i].peak_rating)) + ' | ' + fighters_sorted_peak[i].get_record():<50}"
         )
+
+    save_fighters(fighters)
 
 if __name__ == "__main__":
     fights, fighters = load_ufc_data()
