@@ -1,0 +1,40 @@
+.ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid #4a4a52;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: #a0a0a8;
+}
+
+.ranking-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #26262b;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ranking-table tbody tr:nth-child(1) td:nth-child(1) {
+  color: #ffc247;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #ffc247;
+}
+
+.ranking-table tbody tr:nth-child(2) td:nth-child(1) {
+  color: #cfd6e4;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #cfd6e4;
+}
+
+.ranking-table tbody tr:nth-child(3) td:nth-child(1) {
+  color: #e0955a;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #e0955a;
+}
