@@ -1,4 +1,14 @@
-import { useTable, flexRender, tableFeatures, rowSortingFeature, createSortedRowModel, sortFn_text } from '@tanstack/react-table'
+import {
+  useTable,
+  flexRender,
+  tableFeatures,
+  rowSortingFeature,
+  createSortedRowModel,
+  sortFn_text,
+  rowPaginationFeature,
+  createPaginatedRowModel
+} from '@tanstack/react-table'
+import TablePaginator from '../components/TablePaginator';
 
 function RankingPage({ fighters }) {
   const columns = [
@@ -29,7 +39,9 @@ function RankingPage({ fighters }) {
   const table = useTable({
     features: tableFeatures({
       rowSortingFeature,
+      rowPaginationFeature,
       sortedRowModel: createSortedRowModel(),
+      paginatedRowModel: createPaginatedRowModel(),
       sortFns: {
         text: sortFn_text,
       },
@@ -43,9 +55,16 @@ function RankingPage({ fighters }) {
           id: 'rating',
           desc: true
         }
-      ]
+      ],
+      pagination: {
+        pageIndex: 0,
+        pageSize: 25
+      }
     }
   })
+
+
+  const pageIndex = table.state.pagination.pageIndex;
 
   return (
     <>
@@ -55,9 +74,9 @@ function RankingPage({ fighters }) {
           type="search"
           className="search-input"
           placeholder="Search fighter"
-          aria-label="Search fighter"
         />
       </div>
+      <TablePaginator table={table} />
       <table className="ranking-table mt-4">
         <thead>
         {table.getHeaderGroups().map((group) => (
@@ -74,7 +93,7 @@ function RankingPage({ fighters }) {
                 header.getContext()
               )}
               {header.column.getCanSort() && (
-                <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"
+                <svg width="10" height="14" viewBox="0 0 10 14"
                   style={{ display: 'inline-block', marginLeft: 7, verticalAlign: 'middle' }}>
                   <path
                     d="M1 6L5 1L9 6Z"
@@ -92,21 +111,29 @@ function RankingPage({ fighters }) {
         ))}
         </thead>
         <tbody>
-        {table.getRowModel().rows.map((row, index) => (
-          <tr key={row.id}>
-            <td>{index + 1}</td>
-            {row.getAllCells().map((cell) => (
-              <td key={cell.id}>
-              {flexRender(
-                cell.column.columnDef.cell,
-                cell.getContext()
-              )}
-              </td>
-            ))}
-          </tr>
-        ))}
+        {table.getRowModel().rows.map((row, index) => {
+          const rank = pageIndex * table.state.pagination.pageSize + index + 1;
+          return (
+            <tr key={row.id}>
+              <td className={
+                rank === 1 ? 'rank-gold' :
+                rank === 2 ? 'rank-silver' :
+                rank === 3 ? 'rank-bronze' : ''
+              }> {rank} </td>
+              {row.getAllCells().map((cell) => (
+                <td key={cell.id}>
+                {flexRender(
+                  cell.column.columnDef.cell,
+                  cell.getContext()
+                )}
+                </td>
+              ))}
+            </tr>
+          )
+        })}
         </tbody>
       </table>
+      <TablePaginator table={table} />
     </>
   )
 }

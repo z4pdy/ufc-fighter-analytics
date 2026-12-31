@@ -30,20 +30,75 @@
   white-space: nowrap;
 }
 
-.ranking-table tbody tr:nth-child(1) td:nth-child(1) {
+.ranking-table .rank-gold {
   color: #ffc247;
   font-weight: 600;
   box-shadow: inset 3px 0 0 #ffc247;
 }
 
-.ranking-table tbody tr:nth-child(2) td:nth-child(1) {
+.ranking-table .rank-silver {
   color: #cfd6e4;
   font-weight: 600;
   box-shadow: inset 3px 0 0 #cfd6e4;
 }
 
-.ranking-table tbody tr:nth-child(3) td:nth-child(1) {
+.ranking-table .rank-bronze {
   color: #e0955a;
   font-weight: 600;
   box-shadow: inset 3px 0 0 #e0955a;
+}
+
+.ranking-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination-info {
+  font-size: 14px;
+  color: #a0a0a8;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.pagination-page-group {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.ranking-pagination button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #3a3a42;
+  border-radius: 4px;
+  background: transparent;
+  color: #ededf0;
+  font: 500 14px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.ranking-pagination button.active {
+  border-color: #c8102e;
+  background: #c8102e;
+  color: #ededf0;
+}
+
+.ranking-pagination button:disabled {
+  color: #55555e;
+  cursor: default;
+}
+
+.ranking-pagination button:hover:not(:disabled):not(.active) {
+  border-color: #6e6e76;
+}
+
+.pagination-ellipsis {
+  align-self: center;
+  color: #a0a0a8;
 }
