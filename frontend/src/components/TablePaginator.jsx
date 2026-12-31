@@ -32,9 +32,7 @@ function TablePaginator({ table }) {
             type="button"
             disabled={!table.getCanPreviousPage()}
             onClick={() => table.previousPage()}
-          >
-            ‹
-          </button>
+          > ‹ </button>
 
           {pageNumbers.map((page, index) => (
             <span className="pagination-page-group" key={page}>

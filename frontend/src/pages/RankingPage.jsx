@@ -9,6 +9,8 @@ import {
   createPaginatedRowModel
 } from '@tanstack/react-table'
 import TablePaginator from '../components/TablePaginator';
+import { useSearchParams } from 'react-router-dom';
+import { useEffect } from 'react';
 
 function RankingPage({ fighters }) {
   const columns = [
@@ -36,6 +38,13 @@ function RankingPage({ fighters }) {
     },
   ]
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageParam = Number(searchParams.get('page'));
+  const pagination = {
+    pageIndex: Number.isInteger(pageParam) && pageParam > 0 ? pageParam - 1 : 0,
+    pageSize: 50
+  };
+
   const table = useTable({
     features: tableFeatures({
       rowSortingFeature,
@@ -56,15 +65,30 @@ function RankingPage({ fighters }) {
           desc: true
         }
       ],
-      pagination: {
-        pageIndex: 0,
-        pageSize: 25
-      }
-    }
+    },
+    state: {
+      pagination
+    },
+    onPaginationChange: (updater) => {
+      const nextPagination = typeof updater === 'function' ? updater(pagination) : updater;
+
+      const params = new URLSearchParams(searchParams);
+
+      params.set('page', String(nextPagination.pageIndex + 1));
+
+      setSearchParams(params);
+    },
+    autoResetPageIndex: false,
   })
 
-
   const pageIndex = table.state.pagination.pageIndex;
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }, [pageIndex]);
 
   return (
     <>
