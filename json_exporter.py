@@ -17,10 +17,7 @@ def save_fighters(fighters: list[Fighter]) -> None:
         for fighter in fighters
     ]
 
-    os.makedirs(config.EXPORT_DIR, exist_ok=True)
-    with open(f"{config.EXPORT_DIR}/fighters.json", "w", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=2)
-
+    _save_json(data, "fighters.json")
 
 def save_fights(fights: list[Fight]) -> None:
     data = [
@@ -35,7 +32,9 @@ def save_fights(fights: list[Fight]) -> None:
         }
         for fight in fights
     ]
+    _save_json(data, "fights.json")
 
+def _save_json(data: list[dict], filename: str) -> None:
     os.makedirs(config.EXPORT_DIR, exist_ok=True)
-    with open(f"{config.EXPORT_DIR}/fights.json", "w", encoding="utf-8") as file:
+    with open(f"{config.EXPORT_DIR}/{filename}", "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=2)
