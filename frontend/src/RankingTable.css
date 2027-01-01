@@ -102,3 +102,18 @@
   align-self: center;
   color: #a0a0a8;
 }
+
+
+td .fighter-link {
+  color: #ededf0;
+  text-decoration: none;
+}
+
+tr:hover .fighter-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+tbody tr:hover {
+  background: #1b1b20;
+}

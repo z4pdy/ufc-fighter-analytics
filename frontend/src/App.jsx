@@ -5,6 +5,8 @@ import { loadFighters } from './services/dataLoader';
 import { BrowserRouter, Route, Routes, Navigate, NavLink } from 'react-router-dom'
 import RankingPage from './pages/RankingPage';
 import FightersPage from './pages/FightersPage';
+import FighterProfilePage from './pages/FighterProfilePage';
+
 function App() {
   const [fighters, setFighters] = useState([])
 
@@ -36,6 +38,7 @@ function App() {
             <Route path="/" element={<Navigate to="/ranking" replace />} />
             <Route path="/ranking" element={<RankingPage fighters={fighters} />} />
             <Route path="/fighters" element={<FightersPage />} />
+            <Route path="/fighter/:name" element={<FighterProfilePage fighters={fighters} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

@@ -9,7 +9,7 @@ import {
   createPaginatedRowModel
 } from '@tanstack/react-table'
 import TablePaginator from '../components/TablePaginator';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { useEffect } from 'react';
 
 function RankingPage({ fighters }) {
@@ -146,9 +146,12 @@ function RankingPage({ fighters }) {
               }> {rank} </td>
               {row.getAllCells().map((cell) => (
                 <td key={cell.id}>
-                {flexRender(
-                  cell.column.columnDef.cell,
-                  cell.getContext()
+                {cell.column.id === 'name' ? (
+                  <Link to={`/fighter/${encodeURIComponent(row.original.name)}`} className="fighter-link">
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </Link>
+                ) : (
+                  flexRender(cell.column.columnDef.cell, cell.getContext())
                 )}
                 </td>
               ))}
