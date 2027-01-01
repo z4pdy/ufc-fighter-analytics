@@ -9,6 +9,7 @@ class Fighter:
     no_contests: int
     _rating: float
     peak_rating: float
+    fight_ids: list[int]
 
     def __init__(self, name: str) -> None:
         self.name = name
@@ -18,6 +19,7 @@ class Fighter:
         self.no_contests = 0
         self._rating = config.INITIAL_RATING
         self.peak_rating = self.rating
+        self.fight_ids = []
 
     @property
     def rating(self) -> float:
@@ -45,3 +47,6 @@ class Fighter:
         if (self.no_contests > 0):
             record = f"{record} ({self.no_contests} NC)"
         return record
+
+    def add_fight_id(self, fight_id: int) -> None:
+        self.fight_ids.append(fight_id)

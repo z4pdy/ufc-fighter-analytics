@@ -6,6 +6,7 @@ from fighter import Fighter
 
 @dataclass
 class Fight:
+    id: int
     event_date: date
     fighter1: Fighter
     fighter2: Fighter

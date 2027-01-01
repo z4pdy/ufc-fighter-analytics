@@ -4,7 +4,7 @@ from datetime import datetime, date
 from fighter import Fighter
 from fight import Fight
 from rating_system import calculate_new_rating, convert_fight_outcome_to_score
-from json_exporter import save_fighters
+from json_exporter import save_fighters, save_fights
 
 def load_event_dates() -> dict[str, date]:
     event_dates: dict[str, date] = {}
@@ -35,6 +35,9 @@ def process_fight(fight: Fight) -> None:
     fight.fighter1.update_rating(fighter1_new_rating)
     fight.fighter2.update_rating(fighter2_new_rating)
 
+    fight.fighter1.add_fight_id(fight.id)
+    fight.fighter2.add_fight_id(fight.id)
+
 def load_ufc_data() -> tuple[list[Fight], list[Fighter]]:
     event_dates = load_event_dates()
     fights: list[Fight] = []
@@ -43,6 +46,9 @@ def load_ufc_data() -> tuple[list[Fight], list[Fighter]]:
 
     with open("data/ufc_fight_results.csv", encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file)
+
+        # fight_id does not reflect the chronological order of fights
+        fight_id = 0
         for row in reader:
             event_name = normalize_event_name(row["EVENT"].strip())
             if not is_fight_official(event_name):
@@ -63,6 +69,7 @@ def load_ufc_data() -> tuple[list[Fight], list[Fighter]]:
 
             fights.append(
                 Fight(
+                    fight_id,
                     event_date,
                     fighters[fighter1_name],
                     fighters[fighter2_name],
@@ -71,6 +78,7 @@ def load_ufc_data() -> tuple[list[Fight], list[Fighter]]:
                     bout_type
                 )
             )
+            fight_id += 1
 
     # reverse CSV order to keep real order of fights in one day
     # in UFC's early days fighters were fighting multiple times in one day
@@ -97,18 +105,8 @@ def analyze_fights(fights: list[Fight], fighters: list[Fighter]) -> None:
     for fight in fights:
         process_fight(fight)
 
-    fighters_sorted = sorted(fighters, key=lambda fighter: fighter.rating, reverse=True)
-    fighters_sorted_peak = sorted(fighters, key=lambda fighter: fighter.peak_rating, reverse=True)
-
-    print(f"{'i':<5}{'rating':<50}{'peak rating':<50}")
-    for i in range(10):
-        print(
-            f"{i + 1:<5}"
-            f"{fighters_sorted[i].name + ' | ' + str(round(fighters_sorted[i].rating)) + ' | ' + fighters_sorted[i].get_record():<50}"
-            f"{fighters_sorted_peak[i].name + ' | ' + str(round(fighters_sorted_peak[i].peak_rating)) + ' | ' + fighters_sorted_peak[i].get_record():<50}"
-        )
-
     save_fighters(fighters)
+    save_fights(fights)
 
 if __name__ == "__main__":
     fights, fighters = load_ufc_data()
